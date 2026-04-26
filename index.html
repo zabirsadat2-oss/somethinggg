@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Lamha 🌙</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #ff7eb9;
+            --purple: #7a00ff;
+            --bg: #05010a;
+            --glow: 0 0 15px rgba(255, 126, 185, 0.6);
+        }
+
+        body, html { margin: 0; padding: 0; background: var(--bg); color: white; font-family: 'Poppins', sans-serif; overflow-x: hidden; scroll-behavior: smooth; }
+        
+        /* Starry Night Background */
+        #stars-container { position: fixed; width: 100%; height: 100%; z-index: -1; background: radial-gradient(circle at 50% 50%, #1a0b2e, #05010a); }
+        .star { position: absolute; background: white; border-radius: 50%; opacity: 0.5; animation: twinkle var(--speed) infinite; }
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(1); } 50% { opacity: 1; transform: scale(1.2); } }
+
+        /* General Layout */
+        section { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 40px 20px; text-align: center; }
+        .glass { background: rgba(255, 255, 255, 0.05); backdrop-filter: blur(15px); border: 1px solid rgba(255, 126, 185, 0.2); border-radius: 30px; padding: 50px; box-shadow: 0 10px 50px rgba(0,0,0,0.5); transition: 1s all ease; max-width: 800px; width: 90%; }
+
+        h1, h2 { font-family: 'Dancing Script'; color: var(--pink); text-shadow: var(--glow); margin-bottom: 20px; }
+        h1 { font-size: 4rem; }
+
+        /* Puzzle Styling */
+        .puzzle-grid { display: grid; grid-template-columns: repeat(5, 70px); grid-template-rows: repeat(4, 70px); gap: 4px; border: 3px solid var(--pink); padding: 5px; background: rgba(0,0,0,0.4); margin: 20px auto; position: relative; box-shadow: var(--glow); }
+        
+        .slot { width: 70px; height: 70px; background: rgba(255,255,255,0.03); border: 1px dashed rgba(255,255,255,0.1); position: relative; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: rgba(255,255,255,0.2); }
+        
+        #tray { display: flex; flex-wrap: wrap; gap: 8px; max-width: 400px; justify-content: center; margin-top: 30px; min-height: 100px; padding: 15px; background: rgba(255,255,255,0.02); border-radius: 15px; border: 1px solid rgba(255,255,255,0.05); }
+        
+        .piece { width: 70px; height: 70px; cursor: pointer; border: 1px solid var(--pink); background-image: url('1000061119.png'); background-size: 350px 280px; position: relative; transition: 0.3s; }
+        .piece::after { content: attr(data-num); position: absolute; top: 2px; right: 4px; font-size: 0.7rem; color: white; background: rgba(255, 126, 185, 0.7); padding: 0 5px; border-radius: 3px; font-weight: bold; }
+        .piece.selected { transform: scale(1.15) rotate(3deg); box-shadow: 0 0 25px white; border-color: white; z-index: 10; }
+
+        /* Final Message Animation */
+        #final-reveal { display: none; font-family: 'Dancing Script'; font-size: 3.5rem; color: #fff; text-shadow: 0 0 20px var(--pink), 0 0 40px var(--purple); animation: pulse 2s infinite; margin-top: 20px; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.08); opacity: 1; } }
+
+        .btn { margin-top: 30px; padding: 15px 40px; border-radius: 50px; border: none; background: linear-gradient(45deg, var(--pink), var(--purple)); color: white; font-weight: 600; cursor: pointer; transition: 0.4s; box-shadow: 0 5px 15px rgba(122, 0, 255, 0.3); }
+        .btn:hover { transform: scale(1.1) translateY(-3px); box-shadow: 0 8px 25px rgba(255, 126, 185, 0.5); }
+
+        .timeline-card { border-left: 4px solid var(--pink); padding: 10px 20px; text-align: left; margin: 20px auto; max-width: 350px; background: rgba(255,255,255,0.03); border-radius: 0 15px 15px 0; }
+        .timeline-card b { color: var(--pink); font-size: 1.2rem; display: block; margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+
+<div id="stars-container"></div>
+
+<section id="hero">
+    <div class="glass">
+        <h1>For Lamha 🌙</h1>
+        <p>A moonlit journey crafted just for you.</p>
+        <button class="btn" onclick="goTo('letter')">Open My Heart</button>
+    </div>
+</section>
+
+<section id="letter" style="display:none">
+    <div class="glass">
+        <h2>My Secret Letter...</h2>
+        <p id="typed" style="font-size: 1.1rem; line-height: 1.9; max-width: 600px; min-height: 120px; color: #f0f0f0;"></p>
+        <button class="btn" onclick="goTo('puzzle')">Reveal Our Memory</button>
+    </div>
+</section>
+
+<section id="puzzle" style="display:none">
+    <div class="glass">
+        <h2>Restore the Pieces</h2>
+        <div class="puzzle-grid" id="board"></div>
+        <div id="tray"></div>
+        <div id="final-reveal">Aishiteru Lamha 🌙💗</div>
+        <button class="btn" id="last-btn" style="display:none" onclick="goTo('timeline')">Our Story</button>
+    </div>
+</section>
+
+<section id="timeline" style="display:none">
+    <div class="glass">
+        <h2 style="font-size: 3.5rem;">Forever Yours</h2>
+        <div class="timeline-card"><b>August 2024</b>Our First Conversation 💬</div>
+        <div class="timeline-card"><b>October 2024</b>The Day Things Changed ✨</div>
+        <div class="timeline-card" style="border-color: #fff; background: rgba(255,255,255,0.1);">
+            <b>23 January 2026</b>The Day You Became Mine 💍
+        </div>
+        <p style="font-family: 'Dancing Script'; font-size: 2.2rem; margin-top: 30px; color: var(--pink); text-shadow: var(--glow);">Infinite Love.</p>
+    </div>
+</section>
+
+<script>
+    // 1. Generate Parallax Starry Background
+    const container = document.getElementById('stars-container');
+    for (let i = 0; i < 150; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 3 + 'px';
+        star.style.width = size; star.style.height = size;
+        star.style.left = Math.random() * 100 + 'vw';
+        star.style.top = Math.random() * 100 + 'vh';
+        star.style.setProperty('--speed', (Math.random() * 3 + 2) + 's');
+        container.appendChild(star);
+    }
+
+    // 2. Navigation Function
+    function goTo(id) {
+        document.querySelectorAll('section').forEach(s => s.style.display = 'none');
+        const next = document.getElementById(id);
+        next.style.display = 'flex';
+        if (id === 'letter') startType();
+        if (id === 'puzzle') initPuzzle();
+    }
+
+    // 3. Typewriter Effect for the Letter
+    const msg = "Lamha, you are the moon that brightens my darkest nights. From our very first talk in August to that beautiful moment in January when you finally became mine, every second with you has been a dream come true. I promise to keep putting all the pieces of our life together, no matter what. Aishiteru! 🌙💗";
+    let i = 0;
+    function startType() {
+        const el = document.getElementById('typed');
+        if (i < msg.length) {
+            el.innerHTML += msg.charAt(i);
+            i++;
+            setTimeout(startType, 45);
+        }
+    }
+
+    // 4. Puzzle Logic with Image and Number Hints
+    let selected = null;
+    function initPuzzle() {
+        const board = document.getElementById('board');
+        const tray = document.getElementById('tray');
+        if (board.children.length > 0) return; // Prevent double initialization
+
+        // Create 20 Slots with faint number hints
+        for (let j = 0; j < 20; j++) {
+            const s = document.createElement('div');
+            s.className = 'slot'; 
+            s.dataset.idx = j;
+            s.innerText = j + 1; // Faint background number
+            s.onclick = () => {
+                if (s.firstChild && s.firstChild.nodeType === 1) { 
+                    tray.appendChild(s.firstChild); 
+                    s.innerText = j + 1; // Restore hint number
+                    checkWin(); 
+                }
+                else if (selected) { 
+                    s.innerText = ''; // Remove hint number when piece is placed
+                    s.appendChild(selected); 
+                    selected.classList.remove('selected'); 
+                    selected = null; 
+                    checkWin(); 
+                }
+            };
+            board.appendChild(s);
+        }
+
+        // Create 20 Pieces from the user's specific image
+        const pieces = [];
+        for (let k = 0; k < 20; k++) {
+            const p = document.createElement('div');
+            p.className = 'piece'; 
+            p.dataset.correct = k; 
+            p.setAttribute('data-num', k + 1); // Visible number on the piece
+            
+            // LINK TO USER'S IMAGE
+            p.style.backgroundImage = "url('1000061119.png')"; 
+            
+            const r = Math.floor(k / 5); // Row calculation
+            const c = k % 5;             // Column calculation
+            p.style.backgroundPosition = `-${c * 70}px -${r * 70}px`;
+            
+            p.onclick = (e) => {
+                e.stopPropagation();
+                if(selected) selected.classList.remove('selected');
+                selected = p; 
+                p.classList.add('selected');
+            };
+            pieces.push(p);
+        }
+
+        // Shuffle pieces and add to tray
+        pieces.sort(() => Math.random() - 0.5).forEach(p => tray.appendChild(p));
+    }
+
+    // 5. Win Detection
+    function checkWin() {
+        let win = true;
+        document.querySelectorAll('.slot').forEach(s => {
+            if (!s.firstChild || s.firstChild.dataset.correct != s.dataset.idx) {
+                win = false;
+            }
+        });
+        if (win) {
+            document.getElementById('board').style.display = 'none';
+            document.getElementById('tray').style.display = 'none';
+            document.getElementById('final-reveal').style.display = 'block';
+            document.getElementById('last-btn').style.display = 'inline-block';
+        }
+    }
+</script>
+</body>
+</html>
